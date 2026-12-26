@@ -1,0 +1,13 @@
+{
+  "name": "paperbridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Paper form -> accessible form -> answers written back on the original page, checked by Nemotron 3.5 Super VL on Nebius Token Factory.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "node scripts/serve.mjs",
+    "eval": "node scripts/eval.mjs"
+  }
+}

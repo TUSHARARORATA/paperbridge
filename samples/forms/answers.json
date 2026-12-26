@@ -1,0 +1,1812 @@
+[
+ {
+  "form": "clinic",
+  "title": "New Patient Registration",
+  "image": "clinic.png",
+  "width": 1275,
+  "height": 1650,
+  "fields": [
+   {
+    "id": "f1",
+    "label": "First name",
+    "type": "text",
+    "box": [
+     198,
+     280,
+     617,
+     314
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "Margaret"
+   },
+   {
+    "id": "f2",
+    "label": "Last name",
+    "type": "text",
+    "box": [
+     761,
+     280,
+     1185,
+     314
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "Okafor"
+   },
+   {
+    "id": "f3",
+    "label": "Date of birth",
+    "type": "date",
+    "box": [
+     219,
+     340,
+     495,
+     376
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "03/14/1952"
+   },
+   {
+    "id": "f4",
+    "label": "Street address",
+    "type": "text",
+    "box": [
+     229,
+     412,
+     1185,
+     446
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "418 Willow Bend Road"
+   },
+   {
+    "id": "f5",
+    "label": "City",
+    "type": "text",
+    "box": [
+     133,
+     470,
+     560,
+     504
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "Riverbend"
+   },
+   {
+    "id": "f6",
+    "label": "State",
+    "type": "text",
+    "box": [
+     639,
+     470,
+     787,
+     504
+    ],
+    "section": "About you",
+    "required": false,
+    "answer": "OR"
+   },
+   {
+    "id": "f7",
+    "label": "ZIP",
+    "type": "text",
+    "box": [
+     868,
+     470,
+     1185,
+     504
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "97401"
+   },
+   {
+    "id": "f8",
+    "label": "Phone",
+    "type": "phone",
+    "box": [
+     155,
+     528,
+     617,
+     562
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "541-555-0178"
+   },
+   {
+    "id": "f9",
+    "label": "Email",
+    "type": "email",
+    "box": [
+     705,
+     528,
+     1185,
+     562
+    ],
+    "section": "About you",
+    "required": false,
+    "answer": "m.okafor@example.com"
+   },
+   {
+    "id": "f10",
+    "label": "Preferred contact: Phone",
+    "type": "checkbox",
+    "box": [
+     263,
+     594,
+     287,
+     618
+    ],
+    "section": "About you",
+    "required": false,
+    "group": "Preferred contact:",
+    "answer": true
+   },
+   {
+    "id": "f11",
+    "label": "Preferred contact: Text",
+    "type": "checkbox",
+    "box": [
+     389,
+     594,
+     413,
+     618
+    ],
+    "section": "About you",
+    "required": false,
+    "group": "Preferred contact:",
+    "answer": false
+   },
+   {
+    "id": "f12",
+    "label": "Preferred contact: Email",
+    "type": "checkbox",
+    "box": [
+     498,
+     594,
+     522,
+     618
+    ],
+    "section": "About you",
+    "required": false,
+    "group": "Preferred contact:",
+    "answer": false
+   },
+   {
+    "id": "f13",
+    "label": "Preferred contact: Mail",
+    "type": "checkbox",
+    "box": [
+     622,
+     594,
+     646,
+     618
+    ],
+    "section": "About you",
+    "required": false,
+    "group": "Preferred contact:",
+    "answer": false
+   },
+   {
+    "id": "f14",
+    "label": "Do you have any allergies? Yes",
+    "type": "checkbox",
+    "box": [
+     338,
+     710,
+     362,
+     734
+    ],
+    "section": "Health",
+    "required": false,
+    "group": "Do you have any allergies?",
+    "answer": true
+   },
+   {
+    "id": "f15",
+    "label": "Do you have any allergies? No",
+    "type": "checkbox",
+    "box": [
+     438,
+     710,
+     462,
+     734
+    ],
+    "section": "Health",
+    "required": false,
+    "group": "Do you have any allergies?",
+    "answer": false
+   },
+   {
+    "id": "f16",
+    "label": "If yes, list allergies and reactions",
+    "type": "multiline",
+    "box": [
+     70,
+     792,
+     1205,
+     902
+    ],
+    "section": "Health",
+    "required": false,
+    "answer": "Penicillin - rash"
+   },
+   {
+    "id": "f17",
+    "label": "Current medicines",
+    "type": "text",
+    "box": [
+     253,
+     920,
+     1185,
+     954
+    ],
+    "section": "Health",
+    "required": false,
+    "answer": "Lisinopril 10 mg daily"
+   },
+   {
+    "id": "f18",
+    "label": "Contact name",
+    "type": "text",
+    "box": [
+     225,
+     1042,
+     731,
+     1076
+    ],
+    "section": "Emergency contact",
+    "required": true,
+    "answer": "Daniel Okafor"
+   },
+   {
+    "id": "f19",
+    "label": "Relationship",
+    "type": "text",
+    "box": [
+     880,
+     1042,
+     1185,
+     1076
+    ],
+    "section": "Emergency contact",
+    "required": false,
+    "answer": "Son"
+   },
+   {
+    "id": "f20",
+    "label": "Contact phone",
+    "type": "phone",
+    "box": [
+     230,
+     1100,
+     617,
+     1134
+    ],
+    "section": "Emergency contact",
+    "required": true,
+    "answer": "541-555-0142"
+   },
+   {
+    "id": "f21",
+    "label": "Signature",
+    "type": "signature",
+    "box": [
+     70,
+     1268,
+     700,
+     1318
+    ],
+    "section": "Consent",
+    "required": true,
+    "answer": "Margaret Okafor"
+   },
+   {
+    "id": "f22",
+    "label": "Date signed",
+    "type": "date",
+    "box": [
+     780,
+     1268,
+     1205,
+     1318
+    ],
+    "section": "Consent",
+    "required": true,
+    "answer": "01/15/2027"
+   }
+  ]
+ },
+ {
+  "form": "clinic-photo",
+  "title": "New Patient Registration",
+  "image": "clinic-photo.jpg",
+  "width": 1350,
+  "height": 1750,
+  "fields": [
+   {
+    "id": "f1",
+    "label": "First name",
+    "type": "text",
+    "box": [
+     231,
+     305,
+     648,
+     346
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "Margaret"
+   },
+   {
+    "id": "f2",
+    "label": "Last name",
+    "type": "text",
+    "box": [
+     791,
+     315,
+     1211,
+     357
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "Okafor"
+   },
+   {
+    "id": "f3",
+    "label": "Date of birth",
+    "type": "date",
+    "box": [
+     251,
+     364,
+     527,
+     405
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "03/14/1952"
+   },
+   {
+    "id": "f4",
+    "label": "Street address",
+    "type": "text",
+    "box": [
+     261,
+     436,
+     1212,
+     486
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "418 Willow Bend Road"
+   },
+   {
+    "id": "f5",
+    "label": "City",
+    "type": "text",
+    "box": [
+     164,
+     492,
+     592,
+     533
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "Riverbend"
+   },
+   {
+    "id": "f6",
+    "label": "State",
+    "type": "text",
+    "box": [
+     670,
+     500,
+     818,
+     537
+    ],
+    "section": "About you",
+    "required": false,
+    "answer": "OR"
+   },
+   {
+    "id": "f7",
+    "label": "ZIP",
+    "type": "text",
+    "box": [
+     898,
+     504,
+     1213,
+     544
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "97401"
+   },
+   {
+    "id": "f8",
+    "label": "Phone",
+    "type": "phone",
+    "box": [
+     185,
+     550,
+     648,
+     591
+    ],
+    "section": "About you",
+    "required": true,
+    "answer": "541-555-0178"
+   },
+   {
+    "id": "f9",
+    "label": "Email",
+    "type": "email",
+    "box": [
+     736,
+     559,
+     1213,
+     601
+    ],
+    "section": "About you",
+    "required": false,
+    "answer": "m.okafor@example.com"
+   },
+   {
+    "id": "f10",
+    "label": "Preferred contact: Phone",
+    "type": "checkbox",
+    "box": [
+     294,
+     617,
+     318,
+     642
+    ],
+    "section": "About you",
+    "required": false,
+    "group": "Preferred contact:",
+    "answer": true
+   },
+   {
+    "id": "f11",
+    "label": "Preferred contact: Text",
+    "type": "checkbox",
+    "box": [
+     420,
+     619,
+     444,
+     644
+    ],
+    "section": "About you",
+    "required": false,
+    "group": "Preferred contact:",
+    "answer": false
+   },
+   {
+    "id": "f12",
+    "label": "Preferred contact: Email",
+    "type": "checkbox",
+    "box": [
+     529,
+     621,
+     553,
+     645
+    ],
+    "section": "About you",
+    "required": false,
+    "group": "Preferred contact:",
+    "answer": false
+   },
+   {
+    "id": "f13",
+    "label": "Preferred contact: Mail",
+    "type": "checkbox",
+    "box": [
+     653,
+     623,
+     677,
+     648
+    ],
+    "section": "About you",
+    "required": false,
+    "group": "Preferred contact:",
+    "answer": false
+   },
+   {
+    "id": "f14",
+    "label": "Do you have any allergies? Yes",
+    "type": "checkbox",
+    "box": [
+     368,
+     734,
+     393,
+     759
+    ],
+    "section": "Health",
+    "required": false,
+    "group": "Do you have any allergies?",
+    "answer": true
+   },
+   {
+    "id": "f15",
+    "label": "Do you have any allergies? No",
+    "type": "checkbox",
+    "box": [
+     469,
+     736,
+     493,
+     760
+    ],
+    "section": "Health",
+    "required": false,
+    "group": "Do you have any allergies?",
+    "answer": false
+   },
+   {
+    "id": "f16",
+    "label": "If yes, list allergies and reactions",
+    "type": "multiline",
+    "box": [
+     96,
+     813,
+     1237,
+     940
+    ],
+    "section": "Health",
+    "required": false,
+    "answer": "Penicillin - rash"
+   },
+   {
+    "id": "f17",
+    "label": "Current medicines",
+    "type": "text",
+    "box": [
+     281,
+     944,
+     1217,
+     992
+    ],
+    "section": "Health",
+    "required": false,
+    "answer": "Lisinopril 10 mg daily"
+   },
+   {
+    "id": "f18",
+    "label": "Contact name",
+    "type": "text",
+    "box": [
+     252,
+     1067,
+     763,
+     1109
+    ],
+    "section": "Emergency contact",
+    "required": true,
+    "answer": "Daniel Okafor"
+   },
+   {
+    "id": "f19",
+    "label": "Relationship",
+    "type": "text",
+    "box": [
+     913,
+     1076,
+     1219,
+     1114
+    ],
+    "section": "Emergency contact",
+    "required": false,
+    "answer": "Son"
+   },
+   {
+    "id": "f20",
+    "label": "Contact phone",
+    "type": "phone",
+    "box": [
+     257,
+     1126,
+     648,
+     1166
+    ],
+    "section": "Emergency contact",
+    "required": true,
+    "answer": "541-555-0142"
+   },
+   {
+    "id": "f21",
+    "label": "Signature",
+    "type": "signature",
+    "box": [
+     92,
+     1296,
+     732,
+     1354
+    ],
+    "section": "Consent",
+    "required": true,
+    "answer": "Margaret Okafor"
+   },
+   {
+    "id": "f22",
+    "label": "Date signed",
+    "type": "date",
+    "box": [
+     813,
+     1304,
+     1241,
+     1360
+    ],
+    "section": "Consent",
+    "required": true,
+    "answer": "01/15/2027"
+   }
+  ]
+ },
+ {
+  "form": "library",
+  "title": "Library Card Application",
+  "image": "library.png",
+  "width": 1275,
+  "height": 1650,
+  "fields": [
+   {
+    "id": "f1",
+    "label": "Full name",
+    "type": "text",
+    "box": [
+     191,
+     280,
+     1185,
+     314
+    ],
+    "section": "Applicant",
+    "required": true,
+    "answer": "Margaret Okafor"
+   },
+   {
+    "id": "f2",
+    "label": "Date of birth",
+    "type": "date",
+    "box": [
+     219,
+     340,
+     495,
+     376
+    ],
+    "section": "Applicant",
+    "required": true,
+    "answer": "03/14/1952"
+   },
+   {
+    "id": "f3",
+    "label": "Home address",
+    "type": "text",
+    "box": [
+     231,
+     412,
+     1185,
+     446
+    ],
+    "section": "Applicant",
+    "required": true,
+    "answer": "418 Willow Bend Road"
+   },
+   {
+    "id": "f4",
+    "label": "Town",
+    "type": "text",
+    "box": [
+     148,
+     470,
+     731,
+     504
+    ],
+    "section": "Applicant",
+    "required": true,
+    "answer": "Riverbend"
+   },
+   {
+    "id": "f5",
+    "label": "Postcode",
+    "type": "text",
+    "box": [
+     861,
+     470,
+     1185,
+     504
+    ],
+    "section": "Applicant",
+    "required": true,
+    "answer": "97401"
+   },
+   {
+    "id": "f6",
+    "label": "Email",
+    "type": "email",
+    "box": [
+     138,
+     528,
+     731,
+     562
+    ],
+    "section": "Applicant",
+    "required": false,
+    "answer": "m.okafor@example.com"
+   },
+   {
+    "id": "f7",
+    "label": "Phone",
+    "type": "phone",
+    "box": [
+     821,
+     528,
+     1185,
+     562
+    ],
+    "section": "Applicant",
+    "required": false,
+    "answer": "541-555-0178"
+   },
+   {
+    "id": "f8",
+    "label": "Card type: Adult",
+    "type": "checkbox",
+    "box": [
+     190,
+     658,
+     214,
+     682
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Card type:",
+    "answer": false
+   },
+   {
+    "id": "f9",
+    "label": "Card type: Teen (13-17)",
+    "type": "checkbox",
+    "box": [
+     309,
+     658,
+     333,
+     682
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Card type:",
+    "answer": false
+   },
+   {
+    "id": "f10",
+    "label": "Card type: Senior (65+)",
+    "type": "checkbox",
+    "box": [
+     492,
+     658,
+     516,
+     682
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Card type:",
+    "answer": true
+   },
+   {
+    "id": "f11",
+    "label": "Large-print notices? Yes",
+    "type": "checkbox",
+    "box": [
+     282,
+     710,
+     306,
+     734
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Large-print notices?",
+    "answer": true
+   },
+   {
+    "id": "f12",
+    "label": "Large-print notices? No",
+    "type": "checkbox",
+    "box": [
+     382,
+     710,
+     406,
+     734
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Large-print notices?",
+    "answer": false
+   },
+   {
+    "id": "f13",
+    "label": "Send reminders by: Email",
+    "type": "checkbox",
+    "box": [
+     275,
+     762,
+     299,
+     786
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Send reminders by:",
+    "answer": false
+   },
+   {
+    "id": "f14",
+    "label": "Send reminders by: Text",
+    "type": "checkbox",
+    "box": [
+     399,
+     762,
+     423,
+     786
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Send reminders by:",
+    "answer": true
+   },
+   {
+    "id": "f15",
+    "label": "Send reminders by: Post",
+    "type": "checkbox",
+    "box": [
+     508,
+     762,
+     532,
+     786
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Send reminders by:",
+    "answer": false
+   },
+   {
+    "id": "f16",
+    "label": "Parent or guardian name",
+    "type": "text",
+    "box": [
+     315,
+     870,
+     1185,
+     904
+    ],
+    "section": "For applicants under 18",
+    "required": false,
+    "answer": ""
+   },
+   {
+    "id": "f17",
+    "label": "Signature",
+    "type": "signature",
+    "box": [
+     70,
+     1038,
+     700,
+     1088
+    ],
+    "section": "Agreement",
+    "required": true,
+    "answer": "Margaret Okafor"
+   },
+   {
+    "id": "f18",
+    "label": "Date signed",
+    "type": "date",
+    "box": [
+     780,
+     1038,
+     1205,
+     1088
+    ],
+    "section": "Agreement",
+    "required": true,
+    "answer": "01/15/2027"
+   }
+  ]
+ },
+ {
+  "form": "library-photo",
+  "title": "Library Card Application",
+  "image": "library-photo.jpg",
+  "width": 1350,
+  "height": 1750,
+  "fields": [
+   {
+    "id": "f1",
+    "label": "Full name",
+    "type": "text",
+    "box": [
+     220,
+     333,
+     1192,
+     382
+    ],
+    "section": "Applicant",
+    "required": true,
+    "answer": "Margaret Okafor"
+   },
+   {
+    "id": "f2",
+    "label": "Date of birth",
+    "type": "date",
+    "box": [
+     248,
+     392,
+     518,
+     432
+    ],
+    "section": "Applicant",
+    "required": true,
+    "answer": "03/14/1952"
+   },
+   {
+    "id": "f3",
+    "label": "Home address",
+    "type": "text",
+    "box": [
+     260,
+     463,
+     1194,
+     510
+    ],
+    "section": "Applicant",
+    "required": true,
+    "answer": "418 Willow Bend Road"
+   },
+   {
+    "id": "f4",
+    "label": "Town",
+    "type": "text",
+    "box": [
+     180,
+     518,
+     751,
+     560
+    ],
+    "section": "Applicant",
+    "required": true,
+    "answer": "Riverbend"
+   },
+   {
+    "id": "f5",
+    "label": "Postcode",
+    "type": "text",
+    "box": [
+     877,
+     529,
+     1195,
+     567
+    ],
+    "section": "Applicant",
+    "required": true,
+    "answer": "97401"
+   },
+   {
+    "id": "f6",
+    "label": "Email",
+    "type": "email",
+    "box": [
+     170,
+     575,
+     751,
+     617
+    ],
+    "section": "Applicant",
+    "required": false,
+    "answer": "m.okafor@example.com"
+   },
+   {
+    "id": "f7",
+    "label": "Phone",
+    "type": "phone",
+    "box": [
+     839,
+     585,
+     1196,
+     624
+    ],
+    "section": "Applicant",
+    "required": false,
+    "answer": "541-555-0178"
+   },
+   {
+    "id": "f8",
+    "label": "Card type: Adult",
+    "type": "checkbox",
+    "box": [
+     222,
+     703,
+     246,
+     726
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Card type:",
+    "answer": false
+   },
+   {
+    "id": "f9",
+    "label": "Card type: Teen (13-17)",
+    "type": "checkbox",
+    "box": [
+     339,
+     704,
+     363,
+     728
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Card type:",
+    "answer": false
+   },
+   {
+    "id": "f10",
+    "label": "Card type: Senior (65+)",
+    "type": "checkbox",
+    "box": [
+     518,
+     707,
+     542,
+     731
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Card type:",
+    "answer": true
+   },
+   {
+    "id": "f11",
+    "label": "Large-print notices? Yes",
+    "type": "checkbox",
+    "box": [
+     313,
+     755,
+     337,
+     779
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Large-print notices?",
+    "answer": true
+   },
+   {
+    "id": "f12",
+    "label": "Large-print notices? No",
+    "type": "checkbox",
+    "box": [
+     411,
+     756,
+     435,
+     780
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Large-print notices?",
+    "answer": false
+   },
+   {
+    "id": "f13",
+    "label": "Send reminders by: Email",
+    "type": "checkbox",
+    "box": [
+     307,
+     806,
+     331,
+     830
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Send reminders by:",
+    "answer": false
+   },
+   {
+    "id": "f14",
+    "label": "Send reminders by: Text",
+    "type": "checkbox",
+    "box": [
+     428,
+     808,
+     452,
+     832
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Send reminders by:",
+    "answer": true
+   },
+   {
+    "id": "f15",
+    "label": "Send reminders by: Post",
+    "type": "checkbox",
+    "box": [
+     535,
+     809,
+     559,
+     833
+    ],
+    "section": "Card options",
+    "required": false,
+    "group": "Send reminders by:",
+    "answer": false
+   },
+   {
+    "id": "f16",
+    "label": "Parent or guardian name",
+    "type": "text",
+    "box": [
+     347,
+     912,
+     1201,
+     959
+    ],
+    "section": "For applicants under 18",
+    "required": false,
+    "answer": ""
+   },
+   {
+    "id": "f17",
+    "label": "Signature",
+    "type": "signature",
+    "box": [
+     108,
+     1074,
+     728,
+     1133
+    ],
+    "section": "Agreement",
+    "required": true,
+    "answer": "Margaret Okafor"
+   },
+   {
+    "id": "f18",
+    "label": "Date signed",
+    "type": "date",
+    "box": [
+     806,
+     1085,
+     1224,
+     1140
+    ],
+    "section": "Agreement",
+    "required": true,
+    "answer": "01/15/2027"
+   }
+  ]
+ },
+ {
+  "form": "transport",
+  "title": "Senior Ride Request",
+  "image": "transport.png",
+  "width": 1275,
+  "height": 1650,
+  "fields": [
+   {
+    "id": "f1",
+    "label": "Rider name",
+    "type": "text",
+    "box": [
+     206,
+     280,
+     787,
+     314
+    ],
+    "section": "Rider",
+    "required": true,
+    "answer": "Margaret Okafor"
+   },
+   {
+    "id": "f2",
+    "label": "Phone",
+    "type": "phone",
+    "box": [
+     892,
+     280,
+     1185,
+     314
+    ],
+    "section": "Rider",
+    "required": true,
+    "answer": "541-555-0178"
+   },
+   {
+    "id": "f3",
+    "label": "Pickup address",
+    "type": "text",
+    "box": [
+     238,
+     338,
+     1185,
+     372
+    ],
+    "section": "Rider",
+    "required": true,
+    "answer": "418 Willow Bend Road"
+   },
+   {
+    "id": "f4",
+    "label": "Mobility aid: None",
+    "type": "checkbox",
+    "box": [
+     212,
+     404,
+     236,
+     428
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Mobility aid:",
+    "answer": false
+   },
+   {
+    "id": "f5",
+    "label": "Mobility aid: Cane",
+    "type": "checkbox",
+    "box": [
+     329,
+     404,
+     353,
+     428
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Mobility aid:",
+    "answer": true
+   },
+   {
+    "id": "f6",
+    "label": "Mobility aid: Walker",
+    "type": "checkbox",
+    "box": [
+     443,
+     404,
+     467,
+     428
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Mobility aid:",
+    "answer": false
+   },
+   {
+    "id": "f7",
+    "label": "Mobility aid: Wheelchair",
+    "type": "checkbox",
+    "box": [
+     578,
+     404,
+     602,
+     428
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Mobility aid:",
+    "answer": false
+   },
+   {
+    "id": "f8",
+    "label": "Travelling with a helper? Yes",
+    "type": "checkbox",
+    "box": [
+     323,
+     456,
+     347,
+     480
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Travelling with a helper?",
+    "answer": false
+   },
+   {
+    "id": "f9",
+    "label": "Travelling with a helper? No",
+    "type": "checkbox",
+    "box": [
+     423,
+     456,
+     447,
+     480
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Travelling with a helper?",
+    "answer": true
+   },
+   {
+    "id": "f10",
+    "label": "Trip date",
+    "type": "date",
+    "box": [
+     186,
+     566,
+     462,
+     602
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "01/22/2027"
+   },
+   {
+    "id": "f11",
+    "label": "Appointment time",
+    "type": "text",
+    "box": [
+     266,
+     638,
+     504,
+     672
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "10:30 AM"
+   },
+   {
+    "id": "f12",
+    "label": "Return time",
+    "type": "text",
+    "box": [
+     648,
+     638,
+     1185,
+     672
+    ],
+    "section": "Trip",
+    "required": false,
+    "answer": "12:00 PM"
+   },
+   {
+    "id": "f13",
+    "label": "Destination name",
+    "type": "text",
+    "box": [
+     261,
+     696,
+     1185,
+     730
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "Riverbend Eye Clinic"
+   },
+   {
+    "id": "f14",
+    "label": "Destination address",
+    "type": "text",
+    "box": [
+     281,
+     754,
+     1185,
+     788
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "77 Cedar Street, Riverbend"
+   },
+   {
+    "id": "f15",
+    "label": "Trip purpose: Medical",
+    "type": "checkbox",
+    "box": [
+     221,
+     820,
+     245,
+     844
+    ],
+    "section": "Trip",
+    "required": false,
+    "group": "Trip purpose:",
+    "answer": true
+   },
+   {
+    "id": "f16",
+    "label": "Trip purpose: Pharmacy",
+    "type": "checkbox",
+    "box": [
+     363,
+     820,
+     387,
+     844
+    ],
+    "section": "Trip",
+    "required": false,
+    "group": "Trip purpose:",
+    "answer": false
+   },
+   {
+    "id": "f17",
+    "label": "Trip purpose: Groceries",
+    "type": "checkbox",
+    "box": [
+     526,
+     820,
+     550,
+     844
+    ],
+    "section": "Trip",
+    "required": false,
+    "group": "Trip purpose:",
+    "answer": false
+   },
+   {
+    "id": "f18",
+    "label": "Trip purpose: Other",
+    "type": "checkbox",
+    "box": [
+     683,
+     820,
+     707,
+     844
+    ],
+    "section": "Trip",
+    "required": false,
+    "group": "Trip purpose:",
+    "answer": false
+   },
+   {
+    "id": "f19",
+    "label": "Anything the driver should know",
+    "type": "multiline",
+    "box": [
+     70,
+     902,
+     1205,
+     1022
+    ],
+    "section": "Trip",
+    "required": false,
+    "answer": "I am blind and use a white cane. Please ring the bell and wait."
+   },
+   {
+    "id": "f20",
+    "label": "Signature",
+    "type": "signature",
+    "box": [
+     70,
+     1056,
+     700,
+     1106
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "Margaret Okafor"
+   },
+   {
+    "id": "f21",
+    "label": "Date signed",
+    "type": "date",
+    "box": [
+     780,
+     1056,
+     1205,
+     1106
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "01/15/2027"
+   }
+  ]
+ },
+ {
+  "form": "transport-photo",
+  "title": "Senior Ride Request",
+  "image": "transport-photo.jpg",
+  "width": 1350,
+  "height": 1750,
+  "fields": [
+   {
+    "id": "f1",
+    "label": "Rider name",
+    "type": "text",
+    "box": [
+     244,
+     315,
+     809,
+     370
+    ],
+    "section": "Rider",
+    "required": true,
+    "answer": "Margaret Okafor"
+   },
+   {
+    "id": "f2",
+    "label": "Phone",
+    "type": "phone",
+    "box": [
+     911,
+     340,
+     1193,
+     384
+    ],
+    "section": "Rider",
+    "required": true,
+    "answer": "541-555-0178"
+   },
+   {
+    "id": "f3",
+    "label": "Pickup address",
+    "type": "text",
+    "box": [
+     276,
+     373,
+     1194,
+     440
+    ],
+    "section": "Rider",
+    "required": true,
+    "answer": "418 Willow Bend Road"
+   },
+   {
+    "id": "f4",
+    "label": "Mobility aid: None",
+    "type": "checkbox",
+    "box": [
+     250,
+     437,
+     274,
+     461
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Mobility aid:",
+    "answer": false
+   },
+   {
+    "id": "f5",
+    "label": "Mobility aid: Cane",
+    "type": "checkbox",
+    "box": [
+     365,
+     441,
+     388,
+     465
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Mobility aid:",
+    "answer": true
+   },
+   {
+    "id": "f6",
+    "label": "Mobility aid: Walker",
+    "type": "checkbox",
+    "box": [
+     476,
+     445,
+     499,
+     470
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Mobility aid:",
+    "answer": false
+   },
+   {
+    "id": "f7",
+    "label": "Mobility aid: Wheelchair",
+    "type": "checkbox",
+    "box": [
+     607,
+     450,
+     631,
+     474
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Mobility aid:",
+    "answer": false
+   },
+   {
+    "id": "f8",
+    "label": "Travelling with a helper? Yes",
+    "type": "checkbox",
+    "box": [
+     359,
+     492,
+     383,
+     516
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Travelling with a helper?",
+    "answer": false
+   },
+   {
+    "id": "f9",
+    "label": "Travelling with a helper? No",
+    "type": "checkbox",
+    "box": [
+     457,
+     495,
+     480,
+     520
+    ],
+    "section": "Rider",
+    "required": false,
+    "group": "Travelling with a helper?",
+    "answer": true
+   },
+   {
+    "id": "f10",
+    "label": "Trip date",
+    "type": "date",
+    "box": [
+     225,
+     595,
+     495,
+     640
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "01/22/2027"
+   },
+   {
+    "id": "f11",
+    "label": "Appointment time",
+    "type": "text",
+    "box": [
+     304,
+     669,
+     537,
+     710
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "10:30 AM"
+   },
+   {
+    "id": "f12",
+    "label": "Return time",
+    "type": "text",
+    "box": [
+     677,
+     682,
+     1198,
+     733
+    ],
+    "section": "Trip",
+    "required": false,
+    "answer": "12:00 PM"
+   },
+   {
+    "id": "f13",
+    "label": "Destination name",
+    "type": "text",
+    "box": [
+     299,
+     726,
+     1199,
+     790
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "Riverbend Eye Clinic"
+   },
+   {
+    "id": "f14",
+    "label": "Destination address",
+    "type": "text",
+    "box": [
+     319,
+     784,
+     1200,
+     847
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "77 Cedar Street, Riverbend"
+   },
+   {
+    "id": "f15",
+    "label": "Trip purpose: Medical",
+    "type": "checkbox",
+    "box": [
+     260,
+     847,
+     284,
+     872
+    ],
+    "section": "Trip",
+    "required": false,
+    "group": "Trip purpose:",
+    "answer": true
+   },
+   {
+    "id": "f16",
+    "label": "Trip purpose: Pharmacy",
+    "type": "checkbox",
+    "box": [
+     399,
+     852,
+     423,
+     876
+    ],
+    "section": "Trip",
+    "required": false,
+    "group": "Trip purpose:",
+    "answer": false
+   },
+   {
+    "id": "f17",
+    "label": "Trip purpose: Groceries",
+    "type": "checkbox",
+    "box": [
+     559,
+     857,
+     583,
+     882
+    ],
+    "section": "Trip",
+    "required": false,
+    "group": "Trip purpose:",
+    "answer": false
+   },
+   {
+    "id": "f18",
+    "label": "Trip purpose: Other",
+    "type": "checkbox",
+    "box": [
+     713,
+     862,
+     736,
+     887
+    ],
+    "section": "Trip",
+    "required": false,
+    "group": "Trip purpose:",
+    "answer": false
+   },
+   {
+    "id": "f19",
+    "label": "Anything the driver should know",
+    "type": "multiline",
+    "box": [
+     111,
+     924,
+     1222,
+     1078
+    ],
+    "section": "Trip",
+    "required": false,
+    "answer": "I am blind and use a white cane. Please ring the bell and wait."
+   },
+   {
+    "id": "f20",
+    "label": "Signature",
+    "type": "signature",
+    "box": [
+     111,
+     1077,
+     731,
+     1146
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "Margaret Okafor"
+   },
+   {
+    "id": "f21",
+    "label": "Date signed",
+    "type": "date",
+    "box": [
+     809,
+     1099,
+     1224,
+     1161
+    ],
+    "section": "Trip",
+    "required": true,
+    "answer": "01/15/2027"
+   }
+  ]
+ }
+]
