@@ -110,25 +110,96 @@ export function readingOrder(fields) {
  * box (and a little below it). Returns the box with its bottom moved onto the line, or the box
  * unchanged when no clear line is found. Pure: the caller passes the pixel reader.
  */
-export function snapToLine(box, gray, { dark = 110, cover = 0.6 } = {}) {
+export function snapToLine(box, gray, opts = {}) {
+  const line = fitLine(box, gray, opts);
+  if (!line) return box;
+  const h = box[3] - box[1];
+  return [box[0], Math.min(box[1], line.y - Math.max(h, 18)), box[2], line.y - 2];
+}
+
+/** The y of the printed line under a stretch of the box (plateau centre), or null. */
+function lineY(gray, xa, xb, ylo, yhi, { dark = 110, cover = 0.6 } = {}) {
+  const step = Math.max(1, Math.floor((xb - xa) / 60));
+  const darkAt = (x, y) => gray(x, y - 1) < dark || gray(x, y) < dark || gray(x, y + 1) < dark;
+  let bestC = 0;
+  let ys = [];
+  for (let y = ylo; y <= yhi; y++) {
+    let hits = 0;
+    let n = 0;
+    for (let x = xa; x <= xb; x += step) {
+      n++;
+      if (darkAt(x, y)) hits++;
+    }
+    const c = hits / n;
+    if (c < cover) continue;
+    if (c > bestC + 0.02) [bestC, ys] = [c, [y]];
+    else if (Math.abs(c - bestC) <= 0.02 && y - ys[ys.length - 1] === 1) ys.push(y);
+  }
+  return ys.length ? ys[Math.floor(ys.length / 2)] : null;
+}
+
+/**
+ * Fit the printed line under a writing box, as it is in a tilted phone photo: the line's y at the
+ * box's left edge and its slope (dy/dx). Measured in two short windows (left and right) so a tilted
+ * line still reads as a line. Returns { y, slope } in pixels, or null when no clear line is found.
+ */
+export function fitLine(box, gray, opts = {}) {
   const [x0, y0, x1, y1] = box.map(Math.round);
   const h = y1 - y0;
   const w = x1 - x0;
-  if (w < 20 || h < 6) return box;
-  const step = Math.max(1, Math.floor(w / 120));
-  let best = null;
-  for (let y = Math.round(y0 + h * 0.4); y <= Math.round(y1 + Math.max(h * 0.8, 16)); y++) {
-    let hits = 0;
-    let n = 0;
-    for (let x = x0; x <= x1; x += step) {
-      n++;
-      if (gray(x, y) < dark) hits++;
+  if (w < 20 || h < 6) return null;
+  const ylo = Math.round(y0 + h * 0.4);
+  const yhi = Math.round(y1 + Math.max(h * 0.8, 16));
+  const aA = x0 + Math.round(w * 0.02);
+  const bA = x0 + Math.round(w * 0.2);
+  const yA = lineY(gray, aA, bA, ylo, yhi, opts);
+  if (yA == null) return null;
+  const aB = x0 + Math.round(w * 0.75);
+  const bB = x0 + Math.round(w * 0.95);
+  const yB = lineY(gray, aB, bB, ylo, yhi, opts);
+  const cA = (aA + bA) / 2;
+  let slope = yB == null ? 0 : (yB - yA) / ((aB + bB) / 2 - cA);
+  if (Math.abs(slope) > 0.08) slope = 0; // more than ~4.5 degrees: probably two different lines
+  return { y: yA - slope * (cA - x0), slope };
+}
+
+/**
+ * Find the character boxes of a "comb" field (a row of small squares, as on many date fields).
+ * Scans the middle row of the box for vertical printed lines and returns the cells whose width is
+ * the most common width (so the gaps between groups are skipped). [] when there is no clear comb.
+ */
+export function findCells(box, gray, { dark = 110 } = {}) {
+  const [x0, y0, x1, y1] = box.map(Math.round);
+  const h = y1 - y0;
+  if (h < 8 || x1 - x0 < h * 2) return [];
+  const ym = Math.round((y0 + y1) / 2);
+  const isLine = (x) => {
+    let d = 0;
+    for (let y = ym - Math.round(h * 0.2); y <= ym + Math.round(h * 0.2); y++) if (gray(x, y) < dark) d++;
+    return d >= Math.round(h * 0.4 * 0.8);
+  };
+  const edges = [];
+  let run = null;
+  for (let x = x0 - 6; x <= x1 + 6; x++) {
+    if (isLine(x)) run = run ? [run[0], x] : [x, x];
+    else if (run) {
+      edges.push((run[0] + run[1]) / 2);
+      run = null;
     }
-    const c = hits / n;
-    if (c >= cover && (!best || c > best.c)) best = { y, c };
   }
-  if (!best) return box;
-  return [box[0], Math.min(box[1], best.y - Math.max(h, 18)), box[2], best.y - 2];
+  if (run) edges.push((run[0] + run[1]) / 2);
+  const spans = [];
+  for (let i = 1; i < edges.length; i++) spans.push([edges[i - 1], edges[i]]);
+  if (spans.length < 3) return [];
+  let bestW = 0;
+  let bestN = 0;
+  for (const [a, b] of spans) {
+    const w = b - a;
+    const n = spans.filter(([c, d]) => Math.abs(d - c - w) <= w * 0.2).length;
+    if (n > bestN || (n === bestN && w > bestW)) [bestW, bestN] = [w, n];
+  }
+  if (bestN < 3 || bestW < h * 0.4 || bestW > h * 2) return [];
+  return spans.filter(([a, b]) => Math.abs(b - a - bestW) <= bestW * 0.2).map(([a, b]) => [a, y0, b, y1]);
 }
 
 /**

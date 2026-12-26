@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PaperBridge: fill any paper form without seeing it</title>
+  <meta name="description" content="Photograph a paper form. Nemotron 3.5 Super VL on Nebius Token Factory reads it, you fill an accessible version, and PaperBridge writes your answers back onto the original page and checks them." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314237a'/><path d='M16 14h22l10 10v26H16z' fill='white'/><path d='M22 38l6 6 14-16' stroke='%2314237a' stroke-width='5' fill='none' stroke-linecap='round'/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the steps</a>
+  <header class="top">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 64 64" width="40" height="40"><rect width="64" height="64" rx="14" fill="#14237a"/><path d="M16 14h22l10 10v26H16z" fill="white"/><path d="M22 38l6 6 14-16" stroke="#14237a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+      <div>
+        <p class="name">PaperBridge</p>
+        <p class="tag">Fill any paper form without seeing it.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="bigText" aria-pressed="false">Larger text</button>
+      <button type="button" id="settingsBtn">Nebius key &amp; model</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <p class="lead">Take a photo of a paper form. <strong>Nemotron 3.5 Super VL</strong> on <strong>Nebius Token Factory</strong> finds every blank, you answer them in a form that works with a screen reader, keyboard or voice, and PaperBridge writes your answers back onto <em>the original page</em>. Then the model reads the filled page like the clerk who receives it, so you know every answer landed in the right box.</p>
+
+    <div id="modeBanner" class="banner" role="status"></div>
+
+    <ol class="steps" aria-label="Progress">
+      <li data-step="1">Photo</li><li data-step="2">Read</li><li data-step="3">Answer</li><li data-step="4">Write back</li><li data-step="5">Check</li>
+    </ol>
+
+    <section id="s1" aria-labelledby="h1">
+      <h2 id="h1"><span class="num">1</span> Choose a form</h2>
+      <p>Use a sample (three made-up forms, each as a clean scan and as a phone photo) or your own photo.</p>
+      <ul id="samples" class="samples" aria-label="Sample forms"></ul>
+      <div class="upload">
+        <label for="file" class="btn secondary">Take or upload a photo</label>
+        <input id="file" type="file" accept="image/*" capture="environment" class="visually-hidden" />
+        <span class="hint">JPEG or PNG. The photo is sent only to Nebius Token Factory, with your key.</span>
+      </div>
+    </section>
+
+    <section id="s2" aria-labelledby="h2" hidden>
+      <h2 id="h2"><span class="num">2</span> Read the form</h2>
+      <div class="split">
+        <div class="pane">
+          <canvas id="boxesCanvas" aria-label="The form with every blank the model found outlined" role="img"></canvas>
+        </div>
+        <div class="pane">
+          <button type="button" id="readBtn" class="btn">Read this form</button>
+          <p id="readStatus" class="status" aria-live="polite"></p>
+          <div id="formSummary"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s3" aria-labelledby="h3" hidden>
+      <h2 id="h3"><span class="num">3</span> Answer the questions</h2>
+      <p>Each question below is a real form control with its label and a plain-language hint. Use <kbd>Tab</kbd> to move, <strong>Read aloud</strong> to hear a question, and <strong>Speak answer</strong> to dictate (where your browser supports it).</p>
+      <div class="row-actions">
+        <button type="button" id="fillTest" class="btn secondary">Fill with the test person's answers</button>
+        <button type="button" id="readAll" class="btn secondary">Read the whole form aloud</button>
+      </div>
+      <form id="accessibleForm" novalidate></form>
+    </section>
+
+    <section id="s4" aria-labelledby="h4" hidden>
+      <h2 id="h4"><span class="num">4</span> Your answers on the original page</h2>
+      <p>Printed in dark-blue ink, inside the boxes the model found. A typed signature is shown; sign by hand where the law needs a real signature.</p>
+      <div class="row-actions">
+        <button type="button" id="checkBtn" class="btn">Check the filled page</button>
+        <a id="downloadBtn" class="btn secondary" download="filled-form.png" href="#">Download the filled page (PNG)</a>
+        <button type="button" id="printBtn" class="btn secondary">Print</button>
+      </div>
+      <canvas id="filledCanvas" aria-label="The original form with your answers written in" role="img"></canvas>
+    </section>
+
+    <section id="s5" aria-labelledby="h5" hidden>
+      <h2 id="h5"><span class="num">5</span> Check: what a clerk would read</h2>
+      <p id="checkStatus" class="status" aria-live="polite"></p>
+      <div id="checkSummary"></div>
+      <table id="checkTable" class="check">
+        <caption class="visually-hidden">Every field: your answer, what the model read on the filled page, and the verdict</caption>
+        <thead><tr><th scope="col">Field</th><th scope="col">You said</th><th scope="col">Page shows</th><th scope="col">Verdict</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="hu" class="usage-wrap">
+      <h2 id="hu">Nebius Token Factory calls</h2>
+      <p class="hint">Every model call this page made: model, tokens, reasoning tokens, time and cost (price read live from the Token Factory catalog).</p>
+      <table id="usageTable" class="usage">
+        <thead><tr><th scope="col">Step</th><th scope="col">Model</th><th scope="col">In</th><th scope="col">Out (reasoning)</th><th scope="col">Time</th><th scope="col">Cost</th></tr></thead>
+        <tbody><tr><td colspan="6">No calls yet.</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <form method="dialog" id="settingsForm">
+      <h2 id="settingsTitle">Nebius Token Factory</h2>
+      <p>Live mode calls Token Factory straight from your browser. Your key is kept only in this tab (or on this device if you tick the box) and is sent only to Nebius.</p>
+      <label for="keyInput">API key</label>
+      <input id="keyInput" type="password" autocomplete="off" spellcheck="false" />
+      <label class="inline"><input id="rememberKey" type="checkbox" /> Remember on this device</label>
+      <label for="modelInput">Model</label>
+      <input id="modelInput" type="text" spellcheck="false" />
+      <label for="endpointInput">Endpoint</label>
+      <select id="endpointInput"></select>
+      <div class="row-actions">
+        <button value="save" class="btn">Save</button>
+        <button value="clear" class="btn secondary" id="clearKey">Forget key</button>
+        <button value="cancel" class="btn secondary">Cancel</button>
+      </div>
+      <p class="hint">No key? The six samples include saved real runs, so you can see the whole flow. Get a key at tokenfactory.nebius.com.</p>
+    </form>
+  </dialog>
+
+  <footer class="foot">
+    <p>Open source (MIT) · <a href="https://github.com/TUSHARARORATA/paperbridge">Code and evaluation on GitHub</a> · Sample forms are made up for testing.</p>
+  </footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

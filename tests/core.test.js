@@ -169,3 +169,19 @@ test("matchFields follows the pre-registered rule", () => {
   assert.equal(m.pairs.length, 1);
   assert.equal(m.pairs[0].k, 0);
 });
+
+test("findCells finds comb boxes and skips group gaps", async () => {
+  const { findCells } = await import("../src/geometry.js");
+  // 2 cells, gap, 2 cells, gap, 4 cells; cells 30 px, gaps 18 px, box y 100-136.
+  const xs = [];
+  let x = 100;
+  for (const n of [2, 2, 4]) {
+    for (let i = 0; i <= n; i++) xs.push(x + i * 30);
+    x += n * 30 + 18;
+  }
+  const gray = (px, py) => (py >= 100 && py <= 136 && xs.some((e) => Math.abs(px - e) <= 1) ? 0 : 255);
+  const cells = findCells([100, 100, x - 18, 136], gray);
+  assert.equal(cells.length, 8);
+  assert.ok(Math.abs(cells[0][2] - cells[0][0] - 30) < 2);
+  assert.deepEqual(findCells([100, 100, 400, 136], () => 255), []);
+});

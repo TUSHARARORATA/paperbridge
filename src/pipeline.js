@@ -1,6 +1,6 @@
 // The PaperBridge pipeline: read -> (person fills) -> write back -> check -> fix once -> check.
 // "The model reads, the code decides": every model answer is validated and compared in code.
-import { tidyFields, snapToLine, toPx, toGrid } from "./geometry.js";
+import { tidyFields, fitLine, findCells, toPx, toGrid } from "./geometry.js";
 import { compareAll } from "./verify.js";
 import { READ_PROMPT, READ_SCHEMA, CHECK_SCHEMA, checkPrompt, MODEL } from "./prompts.js";
 
@@ -17,13 +17,23 @@ export async function readForm({ client, model = MODEL, imageDataUrl, w, h, gray
 export function finishRead(json, { w, h, gray, usage = null, reasoning = "" }) {
   const { fields, dropped } = tidyFields(json?.fields);
   let snapped = 0;
+  let combs = 0;
   if (gray) {
     for (const f of fields) {
-      if (["checkbox", "multiline", "date"].includes(f.type)) continue;
+      if (["checkbox", "multiline"].includes(f.type)) continue;
+      const cells = f.type === "signature" ? [] : findCells(toPx(f.box, w, h), gray);
+      if (cells.length >= 4) {
+        f.cells = cells.map((c) => toGrid(c, w, h));
+        combs++;
+        continue;
+      }
       const px = toPx(f.box, w, h);
-      const s = snapToLine(px, gray);
-      if (s !== px) {
-        f.box = toGrid(s, w, h);
+      const line = fitLine(px, gray);
+      if (line) {
+        // Box bottom = the line at the box's left edge; keep the slope so the writing follows the line.
+        const bh = Math.max(px[3] - px[1], 18);
+        f.box = toGrid([px[0], Math.min(px[1], line.y - bh), px[2], line.y - 2], w, h);
+        f.slope = Number(line.slope.toFixed(4));
         snapped++;
       }
     }
@@ -33,6 +43,7 @@ export function finishRead(json, { w, h, gray, usage = null, reasoning = "" }) {
     fields,
     dropped,
     snapped,
+    combs,
     usage,
     reasoning,
     raw: json,

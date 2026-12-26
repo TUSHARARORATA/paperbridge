@@ -26,12 +26,29 @@ export function drawFilled(ctx, image, w, h, fields, values, tweaks = {}) {
     const text = String(v ?? "").trim();
     if (!text) continue;
     const scale = t.scale ?? 1;
+    const chars = f.type === "date" || f.type === "phone" || f.type === "number" ? text.replace(/\D/g, "") : text.replace(/\s/g, "");
+    if (f.cells && chars.length === f.cells.length) {
+      // One character per printed box, centred.
+      ctx.fillStyle = INK;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (const [i, cell] of f.cells.entries()) {
+        const [a, b, c, d] = toPx(cell, w, h);
+        ctx.font = PRINT(Math.round(Math.min(c - a, d - b) * 0.72 * Math.min(scale, 1.15)), t.bold);
+        ctx.fillText(chars[i], (a + c) / 2, (b + d) / 2 + 1);
+      }
+      ctx.textAlign = "start";
+      report[f.id] = { cells: f.cells.length };
+      continue;
+    }
     const isSig = f.type === "signature";
     const measure = (s, size) => {
       ctx.font = isSig ? SCRIPT(size) : PRINT(size, t.bold);
       return ctx.measureText(s).width;
     };
-    const inner = [box[0] + 4, box[1], box[2] - 4, box[3]];
+    // A tilted multiline box's bounding box sticks out past its borders: keep clear of them.
+    const pad = f.type === "multiline" ? 6 + (box[2] - box[0]) * 0.015 : 0;
+    const inner = [box[0] + 4 + pad, box[1] + pad, box[2] - 4 - pad, box[3] - pad];
     const fit = fitText(text, inner, measure, {
       multiline: f.type === "multiline",
       max: Math.round((f.type === "multiline" ? 26 : 30) * scale),
@@ -47,8 +64,14 @@ export function drawFilled(ctx, image, w, h, fields, values, tweaks = {}) {
         y += fit.size * 1.25;
       }
     } else {
-      // Sit on the line: baseline a few px above the box bottom.
-      ctx.fillText(fit.lines[0], inner[0] + 2, inner[3] - Math.max(3, fit.size * 0.18));
+      // Sit on the line: baseline a few px above it, tilted like the line in a phone photo.
+      const bx = inner[0] + 2;
+      const by = inner[3] - Math.max(3, fit.size * 0.18);
+      ctx.save();
+      ctx.translate(bx, by);
+      if (f.slope) ctx.rotate(Math.atan(f.slope));
+      ctx.fillText(fit.lines[0], 0, 0);
+      ctx.restore();
     }
     report[f.id] = { size: fit.size, overflow: Boolean(fit.overflow) };
   }
